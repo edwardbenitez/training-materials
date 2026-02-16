@@ -10,7 +10,7 @@ from azure.search.documents.indexes.models import (
     SemanticSearch,
     SemanticConfiguration,
     SemanticPrioritizedFields,
-    SemanticField
+    SemanticField,
 )
 from azure.search.documents.indexes import SearchIndexClient
 
@@ -33,12 +33,17 @@ index = SearchIndex(
         SearchField(
             name="id",
             type="Edm.String",
-            key=True,filterable=True,sortable=True,facetable=True,
+            key=True,
+            filterable=True,
+            sortable=True,
+            facetable=True,
         ),
         SearchField(
             name="content",
             type="Edm.String",
-            filterable=False,sortable=False,facetable=False,
+            filterable=False,
+            sortable=False,
+            facetable=False,
         ),
         SearchField(
             name="content_vector",
@@ -47,12 +52,27 @@ index = SearchIndex(
             vector_search_dimensions=3072,
             vector_search_profile_name="hnsw_my_profile",
         ),
-        SearchField(name="title", type="Edm.String",
-            filterable=False,sortable=False,facetable=False),
-        SearchField(name="source", type="Edm.String",
-            filterable=False,sortable=False,facetable=False),
-        SearchField(name="metadata", type="Edm.String",
-            filterable=False,sortable=False,facetable=False),
+        SearchField(
+            name="title",
+            type="Edm.String",
+            filterable=False,
+            sortable=False,
+            facetable=False,
+        ),
+        SearchField(
+            name="source",
+            type="Edm.String",
+            filterable=False,
+            sortable=False,
+            facetable=False,
+        ),
+        SearchField(
+            name="metadata",
+            type="Edm.String",
+            filterable=False,
+            sortable=False,
+            facetable=False,
+        ),
     ],
     vector_search=VectorSearch(
         algorithms=[HnswAlgorithmConfiguration(name="alg_my_name")],
@@ -82,7 +102,7 @@ index = SearchIndex(
                 prioritized_fields=SemanticPrioritizedFields(
                     title_field=SemanticField(field_name="title"),
                     keywords_fields=[],
-                    content_fields=[SemanticField(field_name="content")]
+                    content_fields=[SemanticField(field_name="content")],
                 ),
             )
         ],
@@ -97,12 +117,17 @@ index_food = SearchIndex(
         SearchField(
             name="id",
             type="Edm.String",
-            key=True,filterable=True,sortable=True,facetable=True,
+            key=True,
+            filterable=True,
+            sortable=True,
+            facetable=True,
         ),
         SearchField(
             name="content",
             type="Edm.String",
-            filterable=False,sortable=False,facetable=False,
+            filterable=False,
+            sortable=False,
+            facetable=False,
         ),
         SearchField(
             name="content_vector",
@@ -111,8 +136,13 @@ index_food = SearchIndex(
             vector_search_dimensions=3072,
             vector_search_profile_name="hnsw_my_profile",
         ),
-        SearchField(name="metadata", type="Edm.String",
-            filterable=False,sortable=False,facetable=False),
+        SearchField(
+            name="metadata",
+            type="Edm.String",
+            filterable=False,
+            sortable=False,
+            facetable=False,
+        ),
     ],
     vector_search=VectorSearch(
         algorithms=[HnswAlgorithmConfiguration(name="alg_my_name")],
@@ -141,7 +171,7 @@ index_food = SearchIndex(
                 name="semantic_config",
                 prioritized_fields=SemanticPrioritizedFields(
                     keywords_fields=[],
-                    content_fields=[SemanticField(field_name="content")]
+                    content_fields=[SemanticField(field_name="content")],
                 ),
             )
         ],

@@ -1,17 +1,15 @@
-import os
-from xml.dom.minidom import Document
 
 from langchain_community.vectorstores.azuresearch import AzureSearch
-from langchain_openai import AzureOpenAIEmbeddings, OpenAIEmbeddings
+from langchain_openai import AzureOpenAIEmbeddings
 from dotenv import load_dotenv
 from langchain_community.document_loaders import UnstructuredMarkdownLoader
-from langchain_text_splitters import RecursiveCharacterTextSplitter
 import config as cf
 
-from langchain_community.document_loaders import TextLoader
-from langchain_text_splitters import CharacterTextSplitter
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-from openai.lib.azure import AzureOpenAI, AsyncAzureOpenAI, AzureADTokenProvider, AsyncAzureADTokenProvider
+from openai.lib.azure import (
+    AzureADTokenProvider,
+)
+
 load_dotenv()
 from langchain_community.document_loaders.csv_loader import CSVLoader
 
@@ -24,7 +22,9 @@ from langchain_community.document_loaders.csv_loader import CSVLoader
 # )
 # # Option 2: Use AzureOpenAIEmbeddings with an Azure account
 scopes = "https://cognitiveservices.azure.com/.default"
-token_provider: AzureADTokenProvider = get_bearer_token_provider(DefaultAzureCredential(), scopes)
+token_provider: AzureADTokenProvider = get_bearer_token_provider(
+    DefaultAzureCredential(), scopes
+)
 
 credential = DefaultAzureCredential()
 token_provider_aisearch = get_bearer_token_provider(
@@ -50,21 +50,21 @@ embeddings: AzureOpenAIEmbeddings = AzureOpenAIEmbeddings(
 # # Specify additional properties for the Azure client such as the following https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/core/azure-core/README.md#configurations
 vector_store: AzureSearch = AzureSearch(
     azure_search_endpoint=cf.SEARCH_ENDPOINT,
-    #azure_search_key=os.environ.get("VECTOR_STORE_PASSWORD"),
+    # azure_search_key=os.environ.get("VECTOR_STORE_PASSWORD"),
     index_name=cf.INDEX_NAME,
     embedding_function=embeddings.embed_query,
     # Configure max retries for the Azure client
     additional_search_client_options={"retry_total": 4},
-    azure_search_key=None
+    azure_search_key=None,
 )
 vector_food_store: AzureSearch = AzureSearch(
     azure_search_endpoint=cf.SEARCH_ENDPOINT,
-    #azure_search_key=os.environ.get("VECTOR_STORE_PASSWORD"),
+    # azure_search_key=os.environ.get("VECTOR_STORE_PASSWORD"),
     index_name=cf.INDEX_FOOD_NAME,
     embedding_function=embeddings.embed_query,
     # Configure max retries for the Azure client
     additional_search_client_options={"retry_total": 4},
-    azure_search_key=None
+    azure_search_key=None,
 )
 
 
@@ -76,7 +76,7 @@ documents = loader.load()
 ##print(f"document ONE: {documents[2]}")
 
 # CSV Loader
-loader:CSVLoader = CSVLoader(file_path=cf.CSV_FILES_PATH)
+loader: CSVLoader = CSVLoader(file_path=cf.CSV_FILES_PATH)
 
 data = loader.load()
 
