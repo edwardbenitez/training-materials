@@ -1,0 +1,21 @@
+# Azure OpenAI configuration
+AOAI_ENDPOINT = "https://aifoundry23081.cognitiveservices.azure.com/"
+AOAI_EMBEDDING_MODEL = "text-embedding-3-large"
+AOAI_EMBEDDING_DEPLOYMENT = "text-embedding-3-large"
+AOAI_GPT_MODEL = "gpt-5-nano"
+AOAI_GPT_DEPLOYMENT = "gpt-5-nano"
+AOAI_API_VER="2024-05-01-preview"
+# AI Search configuration
+INDEX_NAME = "food-countries-index"
+INDEX_FOOD_NAME = "food-products-index"
+KNOWLEDGE_SOURCE_NAME = "food-countries-source"
+KNOWLEDGE_BASE_NAME = "food-countries-base"
+SEARCH_API_VERSION = "2025-11-01-preview"
+SEARCH_ENDPOINT = "https://agr-dev-rg-search.search.windows.net"
+MD_FILES_PATH = "./docs/mycontent.md"
+CSV_FILES_PATH = "./docs/products.csv"
+#KN
+KNOWLEDGE_SOURCE_NAME= "food-countries-knowledge-source"
+KNOWLEDGE_FOOD_SOURCE_NAME= "food-products-knowledge-source"
+KNOWLEDGE_BASE_NAME= "food-countries-food-knowledge-base"
+MCP_TOOLS_ENDPOINT = f"{SEARCH_ENDPOINT}/knowledgebases/{KNOWLEDGE_BASE_NAME}/mcp?api-version={SEARCH_API_VERSION}"

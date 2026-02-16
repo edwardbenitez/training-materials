@@ -1,0 +1,3 @@
+# HNS
+Vector search, particularly when dealing with large-scale AI applications and Retrieval-Augmented Generation (RAG), is dominated by Approximate Nearest Neighbor (ANN) algorithms that balance speed and accuracy. HNSW (Hierarchical Navigable Small World) is currently considered the industry standard or "go-to" algorithm for high-performance vector search, offering superior speed and accuracy. However, other algorithms exist for specific trade-offs, such as memory optimization or faster build times. 
+Here is a breakdown of HNSW compared to other common vector search algorithms.

@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+
+# Packaging / build / cache
+.Python
+build/
+dist/
+downloads/
+.eggs/
+*.egg
+*.egg-info/
+pip-wheel-metadata/
+wheels/
+*.manifest
+*.spec
+
+# Testing / coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+nosetests.xml
+coverage.xml
+pytestdebug.log
+
+# Type checkers / caches
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+
+# IDEs / editors / OS
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints
+
+# Environment / secrets
+.env
+.env.* 
+
+# Terraform
+.terraform/
+.terraform.tfstate.d/
+*.tfstate
+*.tfstate.backup
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.auto.tfvars
+# not added due to training purposes, but should be added in real projects
+#*.tfvars
+*.tfvars.json
+terraform.tfvars
+*.tfplan
+
+# Keep .terraform.lock.hcl committed to pin provider versions
