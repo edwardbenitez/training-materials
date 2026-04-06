@@ -1,0 +1,3 @@
+app-name: "goodbye"
+container-name: "goodbye-c"
+type: "application"

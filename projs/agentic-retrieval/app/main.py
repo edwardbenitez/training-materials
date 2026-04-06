@@ -4,18 +4,13 @@ from typing import Any
 
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from langchain_openai import AzureChatOpenAI
-from langgraph.prebuilt import create_react_agent
+from langchain.agents import create_agent
 from openai.lib.azure import (
     AzureADTokenProvider,
 )
 
 import requests
-
 import config as cf
-
-mcp_endpoint = f"{cf.SEARCH_ENDPOINT}/knowledgebases/{cf.KNOWLEDGE_BASE_NAME}/retrieve?api-version=2025-11-01-preview"
-print(f"MCP Endpoint: {mcp_endpoint}")
-
 
 async def get_mcp_tools(ad_token: str, url) -> list[dict[str, Any]]:
     """
@@ -142,11 +137,10 @@ async def create_langraph_agent():
     print(f"Retrieved {len(mcp_tools)} tools from MCP endpoint")
 
     # Convert MCP tools to LangChain format
-    print(ad_token)
     tools = create_llm_tools_from_mcp(mcp_tools, ad_token)
 
     # Create the React agent with LangGraph
-    agent = create_react_agent(llm, tools)
+    agent = create_agent(llm, tools)
 
     return agent
 
